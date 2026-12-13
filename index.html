@@ -361,7 +361,7 @@ function ayarSheet(){
   const ar=+S.ayar.aralik||180;
   ac2('<h3>Ayarlar</h3><label for="fAr">Besleme aralığı: <span id="arT">'+sure(ar)+'</span></label><input id="fAr" type="range" min="60" max="300" step="15" value="'+ar+'" style="padding:0"><p class="mut" style="font-size:13px;margin:6px 0 0">Bir sonraki besleme, son beslemenin başlangıç saatinden sayılır.</p><label>Aile kodu</label><p class="mut" style="font-size:13px;margin:0;overflow-wrap:anywhere">'+esc(KOD||'')+'</p>'+altBtn);
   $('#fAr').addEventListener('input',e=>{$('#arT').textContent=sure(+e.target.value)});
-  $('#fKay').addEventListener('click',()=>{kapat();durumYaz('ayar',{aralik:+val('fAr')||180});toast('Ayarlar kaydedildi')});
+  $('#fKay').addEventListener('click',()=>{const a=+val('fAr')||180;kapat();durumYaz('ayar',{aralik:a});toast('Ayarlar kaydedildi')});
 }
 function icsKur(){
   const {ref}=sonBesleme(olaylar());if(!ref)return;const t=ref+(+S.ayar.aralik||180)*60000;
