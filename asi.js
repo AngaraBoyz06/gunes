@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0');
 const bugun=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const trT=t=>t?t.split('-').reverse().join('.'):'';
 const ADLAR=['Hepatit B','BCG (Verem)','DaBT-İPA-Hib (5\'li karma)','KPA (Pnömokok)','OPA (Ağızdan çocuk felci)','Rota','KKK (Kızamık-Kızamıkçık-Kabakulak)','Suçiçeği','Hepatit A','DaBT-İPA (4\'lü karma)','Td','Grip','Menenjit (Meningokok)'];
-let KOD=null;try{KOD=localStorage.getItem('gunes-kod')}catch(e){}
+const kodAl=()=>{const h=new URLSearchParams(location.hash.slice(1)).get('k');if(h&&/^[a-z0-9]{20,64}$/.test(h))return h;try{return localStorage.getItem('gunes-kod')}catch(e){return null}};let KOD=kodAl();
 let L=[],db=null,fs=null;
 
 const st=document.createElement('style');
@@ -38,10 +38,11 @@ $('#aListe').addEventListener('click',e=>{const b=e.target.closest('[data-as]');
   if(!b.classList.contains('emin')){b.classList.add('emin');b.textContent='Emin?';setTimeout(()=>{if(b.isConnected){b.classList.remove('emin');b.textContent='Sil'}},4000);return}
   fs.deleteDoc(fs.doc(db,'aileler/'+KOD+'/asilar/'+b.dataset.as)).catch(()=>toastA('Silinemedi'));toastA('Aşı kaydı silindi')});
 
-(async()=>{if(!KOD)return;
+(async()=>{
   const [app,auth,f]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
   for(let i=0;i<120&&!app.getApps().length;i++)await new Promise(r=>setTimeout(r,250));
   if(!app.getApps().length)return;
+  KOD=KOD||kodAl();if(!KOD)return;
   const fa=app.getApp(),au=auth.getAuth(fa);
   await new Promise(r=>{if(au.currentUser)return r();const u=auth.onAuthStateChanged(au,x=>{if(x){u();r()}})});
   fs=f;db=f.getFirestore(fa);
