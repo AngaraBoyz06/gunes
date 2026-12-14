@@ -66,7 +66,7 @@ const bk=document.createElement('div');bk.className='akart';bk.id='kontrolBebek'
 bk.innerHTML='<div class="abas"><h3>Doktor kontrolleri</h3><button type="button" class="abtn" data-kekle="bebek">Ekle</button></div><div id="kS_bebek"></div><ul class="kl" id="kL_bebek"></ul>';
 const rb1=document.createElement('button');rb1.type='button';rb1.className='raporBtn';rb1.textContent='Doktora rapor (PDF)';
 const rb2=rb1.cloneNode(true);
-function yerlestir(){const a=$('#asi')||$('#kilo')||$('#dListe');if(a&&!bk.isConnected){a.after(bk);if(typeof kontrolCiz==='function')kontrolCiz()}if(bk.isConnected&&!rb1.isConnected)bk.after(rb1);const m=$('#mod');if(m&&!rb2.isConnected)m.before(rb2)}
+function yerlestir(){const a=$('#asi')||$('#kilo')||$('#dListe');if(a&&a.nextElementSibling!==rb1)a.after(rb1);const m=$('#mod');if(m&&!rb2.isConnected)m.before(rb2)}
 yerlestir();setTimeout(yerlestir,600);setTimeout(yerlestir,2500);
 
 /* ---------- su ---------- */

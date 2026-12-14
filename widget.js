@@ -1,4 +1,4 @@
-// GUNES_WIDGET v2 · Güneş widget + bildirimler (Scriptable) · BK
+// GUNES_WIDGET v3 · Güneş widget + bildirimler + doktor kontrolü (Scriptable) · BK
 const API = "AIzaSyCRyeThIj555vrNJu8yuC_BuKE69T1ztUQ";
 const PROJE = "gunes-bebek";
 const LINK = "https://angaraboyz06.github.io/gunes/#k=" + KOD;
@@ -86,6 +86,33 @@ try {
       n.sound = "alert"; n.openURL = LINK; n.setTriggerDate(new Date(t)); await n.schedule(); yeni.push(n.identifier);
     }
     const eski = bekleyen.filter(x => !yeni.includes(x)); if (eski.length) Notification.removePending(eski);
+  } catch (e) {}
+  // doktor kontrolü: önceki gece hatırlatma + alarm saatinde yedek bildirim
+  try {
+    const kd = await getir(tk, "/durum/kontrol");
+    const k = kd && kd.fields ? cevir({ mapValue: { fields: kd.fields } }) : null;
+    const simdi = Date.now();
+    Notification.removePending(["gunes-kontrol-gece", "gunes-kontrol-alarm"]);
+    if (k && k.tarih && /^\d{4}-\d\d-\d\d$/.test(k.tarih)) {
+      const ks = k.saat || "09:00";
+      const [gh, gm] = String(k.gece || "21:00").split(":").map(Number);
+      const gece = new Date(k.tarih + "T00:00:00"); gece.setDate(gece.getDate() - 1); gece.setHours(gh, gm, 0, 0);
+      const kisayol = k.alarm ? "shortcuts://run-shortcut?name=" + encodeURIComponent("Güneş Alarm") + "&input=text&text=" + encodeURIComponent(k.alarm) : null;
+      if (gece.getTime() > simdi + 30000) {
+        const n = new Notification(); n.identifier = "gunes-kontrol-gece"; n.threadIdentifier = "gunes";
+        n.title = "Yarın doktor kontrolü · " + ks;
+        n.body = (k.yer ? k.yer + " · " : "") + (kisayol ? "Dokun, " + k.alarm + " alarmı kurulsun." : "Uygulamada ayrıntılar.");
+        n.sound = "alert"; n.openURL = kisayol || (LINK + "&dok=1"); n.setTriggerDate(gece); await n.schedule();
+      }
+      if (k.alarm) {
+        const a = new Date(k.tarih + "T" + k.alarm + ":00");
+        if (a.getTime() > simdi + 30000) {
+          const n = new Notification(); n.identifier = "gunes-kontrol-alarm"; n.threadIdentifier = "gunes";
+          n.title = "Doktor kontrolü bugün " + ks; n.body = (k.yer ? k.yer : "Hazırlanma vakti") + (k.sor ? " · Soracakların uygulamada" : "");
+          n.sound = "alert"; n.openURL = LINK + "&dok=1"; n.setTriggerDate(a); await n.schedule();
+        }
+      }
+    }
   } catch (e) {}
 } catch (e) { hata = String(e); }
 

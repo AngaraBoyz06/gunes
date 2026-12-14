@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Güneş">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#fff6f1">
+<meta name="theme-color" content="#fde9f1">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="icon" href="ikon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -15,32 +15,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6f1,#150e10);--card:light-dark(#fff,#221719);--ink:light-dark(#2a1b18,#f7ece8);--mut:light-dark(#7d635c,#b9a39d);--line:light-dark(#f1dcd2,#3a2a2e);--hero:light-dark(#ff7563,#8e3a32);--hero2:light-dark(#ffe1d9,#3b201d);--late:light-dark(#c8102e,#a3122a);--emz:light-dark(#e8553f,#ff8a76);--mama:light-dark(#0f8577,#4cc7b6);--pompa:light-dark(#c2417e,#f08bbb);--bez:light-dark(#a86a12,#e9b867);--uyku:light-dark(#5b45b0,#ab98f2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#170e15);--card:light-dark(rgba(255,255,255,.80),rgba(38,22,34,.80));--ink:light-dark(#3a1f30,#f9eaf2);--mut:light-dark(#86627a,#c7a7ba);--line:light-dark(#f4d3e1,#432b3d);--hero:light-dark(#c94482,#a8457a);--hero2:light-dark(#fde3ee,#3e2034);--late:light-dark(#c8102e,#d43a55);--emz:light-dark(#cf3d78,#ff8ab8);--mama:light-dark(#0f8577,#4cc7b6);--pompa:light-dark(#a8459f,#e79be0);--bez:light-dark(#a86a12,#e9b867);--uyku:light-dark(#7357c9,#b9a4f5);--lav:light-dark(#b49be8,#8c74d0);--grad:linear-gradient(135deg,#c94482 0%,#a6509f 55%,#7d5cc8 100%);--susler:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 14l2.4 5.6L28 22l-5.6 2.4L20 30l-2.4-5.6L12 22l5.6-2.4z'/%3E%3Cpath d='M86 70c-3-4.6-10-2.6-10 2.6 0 4.4 6 7.8 10 11 4-3.2 10-6.6 10-11 0-5.2-7-7.2-10-2.6z'/%3E%3Ccircle cx='100' cy='20' r='2.2'/%3E%3Ccircle cx='44' cy='96' r='1.8'/%3E%3Cpath d='M60 40l1.4 3.3 3.3 1.4-3.3 1.4L60 49.4l-1.4-3.3-3.3-1.4 3.3-1.4z'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 14px;font-weight:800;background:var(--hero2)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--emz);outline-offset:2px}
 main{max-width:640px;margin:0 auto;padding:0 14px 40px}
 h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 .mut{color:var(--mut)}
+#arka{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60% 45% at 12% 8%,light-dark(#ffd6e7,#3a1830) 0,transparent 70%),radial-gradient(55% 40% at 92% 22%,light-dark(#e6dcff,#241c3e) 0,transparent 70%),radial-gradient(70% 50% at 50% 100%,light-dark(#ffe3ef,#2a1424) 0,transparent 75%),var(--bg)}
+#arka i{position:absolute;inset:-50px;background-size:cover;background-position:center;filter:blur(14px) saturate(1.15);opacity:0;transition:opacity 2s ease;transform:scale(1.06)}
+#arka i.on{opacity:.7;animation:kb 18s ease-in-out infinite alternate}
+#arka::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,light-dark(rgba(255,240,247,.50),rgba(23,14,21,.55)) 0%,light-dark(rgba(255,244,248,.70),rgba(23,14,21,.72)) 45%,light-dark(rgba(247,240,255,.80),rgba(23,14,21,.82)) 100%)}
+#arka .bulut{position:absolute;z-index:1;width:46vw;max-width:260px;aspect-ratio:2/1;background:radial-gradient(closest-side,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05)),transparent);border-radius:50%;filter:blur(6px);animation:bl 40s linear infinite}
+@keyframes kb{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.16) translate(-2%,-1.5%)}}
+@keyframes bl{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.grid button,.oz div,.liste li,.akart,#kilo,#asi,.dl div,.sek button,.gunler button,.akt,.raporBtn{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.grid button,.oz div,.akart,#kilo,#asi{box-shadow:0 6px 18px -12px rgba(160,60,120,.45)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="arka" aria-hidden="true"><i></i><i></i><span class="bulut" style="top:14%;animation-duration:55s"></span><span class="bulut" style="top:58%;animation-delay:-25s;animation-duration:70s"></span></div>
 
 <style>
 .ust{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;padding:12px 14px 6px}
-.logo{width:30px;height:30px;flex:none}.ava{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--hero)}
-.ttl{flex:1;line-height:1.15}.ttl b{display:block;font-size:24px;font-weight:900}.ttl small{display:block;font-size:13px;color:var(--mut)}
-.sek{display:flex;gap:8px;max-width:640px;margin:6px auto 0;padding:0 14px}.sek button{flex:1;background:var(--card);border:1px solid var(--line)}.sek button.on{background:var(--hero);color:#fff;border-color:var(--hero)}
+.logo{width:30px;height:30px;flex:none;filter:drop-shadow(0 3px 6px rgba(180,60,120,.35))}.ava{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 3px var(--hero),0 6px 16px -6px rgba(160,50,110,.6)}
+.ttl{flex:1;line-height:1.15}.ttl b{display:block;font-size:26px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.ttl b::after{content:' ✿';font-size:16px;background:none;color:var(--lav);-webkit-text-fill-color:var(--lav)}.ttl small{display:block;font-size:13px;color:var(--mut)}
+.sek{display:flex;gap:6px;max-width:640px;margin:6px auto 0;padding:0 14px}.sek button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px}.sek button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 14px -8px rgba(160,50,110,.7)}
 #cfg{background:transparent;padding:6px 10px;color:var(--mut);font-size:14px}
 </style>
 <header class="ust">
 <img class="ava" id="ava" src="ikon-180.png" alt="Güneş">
 <div class="ttl"><b id="baslik">Güneş</b><small id="yas"></small><small id="bag">Bağlanıyor…</small></div>
-<svg class="logo" viewBox="0 0 40 40" aria-label="BK"><rect width="40" height="40" rx="11" fill="#ff7563"/><text x="20" y="27" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#fff">BK</text></svg>
+<svg class="logo" viewBox="0 0 40 40" aria-label="BK"><defs><linearGradient id="bkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9558f"/><stop offset="1" stop-color="#7d5cc8"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#bkG)"/><text x="20" y="27" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#fff">BK</text></svg>
 <button id="cfg" type="button">Ayarlar</button>
 </header>
 <nav class="sek" id="sek"><button type="button" class="on" data-s="tBes">Besleme</button><button type="button" data-s="tDog">Doğum</button><button type="button" data-s="tFoto">Fotoğraflar</button></nav>
@@ -54,8 +64,9 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 <main>
 <div id="tBes">
 <style>
-#hero{background:var(--hero);color:#fff;border-radius:24px;padding:20px 18px 18px;margin-top:8px;transition:background .3s}
-#hero.gec{background:var(--late)}
+#hero{position:relative;overflow:hidden;background:var(--grad);color:#fff;border-radius:26px;padding:20px 18px 18px;margin-top:8px;transition:background .3s;box-shadow:0 12px 30px -14px rgba(150,50,120,.6)}
+#hero::before{content:'';position:absolute;inset:0;background:var(--susler);opacity:.2;pointer-events:none}#hero>*{position:relative}
+#hero.gec{background:linear-gradient(135deg,#c8102e,#a3125a)}
 #hero .lbl{font-size:14px;font-weight:800;opacity:.9}
 #geri{font-size:48px;font-weight:900;line-height:1.05;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 #hero .sub{font-size:15px;opacity:.95}
@@ -80,8 +91,8 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.grid button{background:var(--card);border:1px solid var(--line);min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
-.grid button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:13px}
+.grid button{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
+.grid button i{width:34px;height:34px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:13px}
 </style>
 <div class="grid" id="eylem">
 <button type="button" data-e="emz"><i style="background:var(--emz)">E</i>Emzirme</button>
@@ -130,8 +141,8 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 <p class="mut" id="mod" style="font-size:13px;margin-top:24px"></p>
 </div>
 <style>
-.dfoto{width:100%;border-radius:24px;display:block;margin-top:10px;aspect-ratio:3/4;object-fit:cover}
-.dkart{background:var(--hero);color:#fff;border-radius:22px;padding:16px 18px;margin-top:-60px;position:relative;margin-inline:12px}
+.dfoto{width:100%;border-radius:26px;border:4px solid #fff;box-shadow:0 10px 30px -14px rgba(150,50,120,.55);display:block;margin-top:10px;aspect-ratio:3/4;object-fit:cover}
+.dkart{background:var(--grad);color:#fff;box-shadow:0 10px 26px -12px rgba(150,50,120,.6);border-radius:22px;padding:16px 18px;margin-top:-60px;position:relative;margin-inline:12px}
 .dkart b{font-size:30px;font-weight:900;display:block;line-height:1.1}.dkart span{opacity:.95}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .dl div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
@@ -145,7 +156,7 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 </section>
 <style>
 .fust{display:flex;gap:10px;align-items:center;margin-top:12px}.fust h2{margin:0;flex:1}
-#fEkle{background:var(--hero);color:#fff}
+#fEkle{background:var(--grad);color:#fff}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .fgrid button{padding:0;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1;background:var(--hero2);min-height:0}
 .fgrid img{width:100%;height:100%;object-fit:cover;display:block}
@@ -168,7 +179,7 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 <style>
 #sheet{position:fixed;inset:0;background:rgba(20,10,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #sheet.ac{display:flex}
-#panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px 26px}
+#panel{background:var(--bg);box-shadow:0 -10px 30px -10px rgba(120,40,90,.35);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px 26px}
 #panel h3{margin:0 0 10px;font-size:21px;font-weight:900}
 #panel label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 #panel input,#panel textarea,#panel select{width:100%;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:46px}
@@ -177,7 +188,7 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.cc button{padding:6px 2px;background:var(--card);border:1px solid var(--line)}
 .alt{display:flex;gap:10px;margin-top:20px}.alt button{flex:1}
-.kaydet{background:var(--emz);color:#fff}
+.kaydet{background:var(--grad);color:#fff}
 .big{min-height:76px;font-size:18px;flex:1;background:var(--emz);color:#fff}
 .row2{display:flex;gap:10px}
 details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}
@@ -392,7 +403,7 @@ function dogSheet(){const d=S.dog;const f=(l,id,v,t)=>'<div><label for="'+id+'">
 function gunEtiket(tarih){const d=S.dog;if(!d.tarih||!tarih)return'';const g=Math.round((new Date(tarih+'T12:00')-new Date(d.tarih+'T12:00'))/864e5);
   if(g<0)return'Doğumdan önce';if(g===0)return'Doğum günü';if(g<60)return g+' günlük';const ay=Math.floor(g/30.44);return ay+' aylık · '+(g-Math.floor(ay*30.44))+' gün'}
 const trTarih=t=>t?t.split('-').reverse().join('.'):'';
-function fotoCiz(){const g=$('#fGrid');
+function fotoCiz(){arkaGuncelle();const g=$('#fGrid');
   if(!S.fotolar.length){g.innerHTML='<p class="mut" style="grid-column:1/-1">Henüz fotoğraf yok. "Fotoğraf ekle" ile ilk fotoğrafı ekle.</p>';return}
   g.innerHTML=S.fotolar.map((f,i)=>'<button type="button" data-f="'+i+'"><img loading="lazy" src="'+(String(f.kucuk||'').startsWith('data:image/')?f.kucuk:'ikon-180.png')+'" alt=""><span>'+esc(gunEtiket(f.tarih))+'</span></button>').join('')}
 async function kucult(file,m,q){const u=URL.createObjectURL(file);try{const img=new Image();img.src=u;await img.decode();const sc=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
@@ -420,6 +431,14 @@ $('#bakSil').addEventListener('click',e=>{const b=e.currentTarget,f=S.fotolar[ba
   if(!b.classList.contains('emin')){b.classList.add('emin');b.textContent='Emin misin?';return}
   F.deleteDoc(F.doc(F.db,B()+'/fotolar/'+f.id)).catch(hataT);F.deleteDoc(F.doc(F.db,B()+'/fotoBuyuk/'+f.id)).catch(()=>{});
   $('#bak').classList.remove('ac');toast('Fotoğraf silindi')});
+
+/* ---------- arka plan foto slaytı ---------- */
+const ARKA={liste:[],i:0,z:null,k:''};
+function arkaGuncelle(){const L=S.fotolar.map(f=>f.kucuk).filter(v=>typeof v==='string'&&v.startsWith('data:image/')).slice(0,40);const k=L.length+':'+(L[0]||'').length;if(k===ARKA.k)return;ARKA.k=k;ARKA.liste=L;
+  if(!L.length){document.querySelectorAll('#arka i').forEach(x=>x.classList.remove('on'));clearInterval(ARKA.z);ARKA.z=null;return}
+  if(ARKA.i>=L.length)ARKA.i=0;arkaGoster();if(!ARKA.z&&L.length>1)ARKA.z=setInterval(()=>{if(!document.hidden){ARKA.i=(ARKA.i+1)%ARKA.liste.length;arkaGoster()}},8000)}
+function arkaGoster(){const ls=document.querySelectorAll('#arka i');if(ls.length<2)return;const on=ls[0].classList.contains('on')?0:1,yeni=ls[1-on];
+  yeni.style.backgroundImage='url("'+ARKA.liste[ARKA.i]+'")';requestAnimationFrame(()=>{yeni.classList.add('on');ls[on].classList.remove('on')})}
 
 /* ---------- olaylar ---------- */
 $('#eylem').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const k=b.dataset.e;
