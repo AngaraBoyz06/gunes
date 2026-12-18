@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#170e15);--card:light-dark(rgba(255,255,255,.80),rgba(38,22,34,.80));--ink:light-dark(#3a1f30,#f9eaf2);--mut:light-dark(#86627a,#c7a7ba);--line:light-dark(#f4d3e1,#432b3d);--hero:light-dark(#c94482,#a8457a);--hero2:light-dark(#fde3ee,#3e2034);--late:light-dark(#c8102e,#d43a55);--emz:light-dark(#cf3d78,#ff8ab8);--mama:light-dark(#0f8577,#4cc7b6);--pompa:light-dark(#a8459f,#e79be0);--bez:light-dark(#a86a12,#e9b867);--uyku:light-dark(#7357c9,#b9a4f5);--lav:light-dark(#b49be8,#8c74d0);--grad:linear-gradient(135deg,#c94482 0%,#a6509f 55%,#7d5cc8 100%);--susler:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 14l2.4 5.6L28 22l-5.6 2.4L20 30l-2.4-5.6L12 22l5.6-2.4z'/%3E%3Cpath d='M86 70c-3-4.6-10-2.6-10 2.6 0 4.4 6 7.8 10 11 4-3.2 10-6.6 10-11 0-5.2-7-7.2-10-2.6z'/%3E%3Ccircle cx='100' cy='20' r='2.2'/%3E%3Ccircle cx='44' cy='96' r='1.8'/%3E%3Cpath d='M60 40l1.4 3.3 3.3 1.4-3.3 1.4L60 49.4l-1.4-3.3-3.3-1.4 3.3-1.4z'/%3E%3C/g%3E%3C/svg%3E")}
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#170e15);--card:light-dark(rgba(255,255,255,.80),rgba(38,22,34,.80));--ink:light-dark(#3a1f30,#f9eaf2);--mut:light-dark(#86627a,#c7a7ba);--line:light-dark(#f4d3e1,#432b3d);--hero:light-dark(#c94482,#a8457a);--hero2:light-dark(#fde3ee,#3e2034);--late:light-dark(#c8102e,#d43a55);--emz:light-dark(#cf3d78,#ff8ab8);--mama:light-dark(#0f8577,#4cc7b6);--pompa:light-dark(#a8459f,#e79be0);--bez:light-dark(#a86a12,#e9b867);--asut:light-dark(#2f6fc4,#8cb8f0);--uyku:light-dark(#7357c9,#b9a4f5);--lav:light-dark(#b49be8,#8c74d0);--grad:linear-gradient(135deg,#c94482 0%,#a6509f 55%,#7d5cc8 100%);--susler:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 14l2.4 5.6L28 22l-5.6 2.4L20 30l-2.4-5.6L12 22l5.6-2.4z'/%3E%3Cpath d='M86 70c-3-4.6-10-2.6-10 2.6 0 4.4 6 7.8 10 11 4-3.2 10-6.6 10-11 0-5.2-7-7.2-10-2.6z'/%3E%3Ccircle cx='100' cy='20' r='2.2'/%3E%3Ccircle cx='44' cy='96' r='1.8'/%3E%3Cpath d='M60 40l1.4 3.3 3.3 1.4-3.3 1.4L60 49.4l-1.4-3.3-3.3-1.4 3.3-1.4z'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -83,6 +83,7 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 .akt h3{margin:0;font-size:16px;font-weight:900}
 .akt .t{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;margin:4px 0}
 .akt .row{display:flex;gap:8px;margin-top:10px}.akt .row button{flex:1}
+.akt.dur{border-style:dashed}.dur2{background:var(--hero2)}.dur2.on{background:var(--bez);color:#fff}
 .taraf.on{background:var(--emz);color:#fff}
 .bit{background:var(--ink);color:var(--bg)}
 .link{background:none;color:var(--mut);font-weight:700;font-size:14px;min-height:36px;padding:4px 0}
@@ -92,15 +93,17 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 <style>
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .grid button{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
+.grid button.genis{grid-column:1/-1;min-height:52px;flex-direction:row}
 .grid button i{width:34px;height:34px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:13px}
 </style>
 <div class="grid" id="eylem">
 <button type="button" data-e="emz"><i style="background:var(--emz)">E</i>Emzirme</button>
 <button type="button" data-e="mama"><i style="background:var(--mama)">M</i>Mama</button>
+<button type="button" data-e="asut"><i style="background:var(--asut)">A</i>Anne sütü</button>
 <button type="button" data-e="pompa"><i style="background:var(--pompa)">P</i>Sağılan süt</button>
 <button type="button" data-e="bez"><i style="background:var(--bez)">B</i>Bez</button>
 <button type="button" data-e="uyku"><i style="background:var(--uyku)">U</i><span id="uykuEt">Uyku</span></button>
-<button type="button" data-e="ozet"><i style="background:var(--mut)">7</i>7 gün</button>
+<button type="button" data-e="ozet" class="genis"><i style="background:var(--mut)">7</i>Son 7 gün</button>
 </div>
 
 <style>
@@ -109,6 +112,7 @@ h2{font-size:19px;margin:26px 0 10px;font-weight:900}
 .gunler button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .oz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .oz div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;border-left:6px solid var(--c)}
+.oz div.genis{grid-column:1/-1}
 .oz b{display:block;font-size:22px;font-weight:900;line-height:1.15}.oz span{font-size:13px;color:var(--mut)}
 </style>
 <h2>Gün özeti</h2>
@@ -215,10 +219,12 @@ const GUN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
 const TARAF={sol:'Sol',sag:'Sağ',ikisi:'İki taraf'};
 const SUT={geldi:'Süt geldi',az:'Süt az geldi',gelmedi:'Süt gelmedi'};
 const BEZ={islak:'Islak',kirli:'Kirli',ikisi:'Islak + kirli'};
-const AD={emz:'Emzirme',mama:'Mama',pompa:'Sağılan süt',bez:'Bez',uyku:'Uyku'};
-const RENK={emz:'--emz',mama:'--mama',pompa:'--pompa',bez:'--bez',uyku:'--uyku'};
+const AD={emz:'Emzirme',mama:'Mama',asut:'Anne sütü',pompa:'Sağılan süt',bez:'Bez',uyku:'Uyku'};
+const BESL=t=>t==='emz'||t==='mama'||t==='asut';
+const ARV=120;
+const RENK={emz:'--emz',mama:'--mama',asut:'--asut',pompa:'--pompa',bez:'--bez',uyku:'--uyku'};
 const DOG={ad:'Güneş',tarih:'',saat:'',boy:'',kilo:'',bas:'',anne:'',baba:''};
-const S={gunler:{},emz:{aktif:false},uyku:{aktif:false},ayar:{aralik:180},dog:Object.assign({},DOG),fotolar:[],sec:gunKey(Date.now()),bip:0,hazir:false};
+const S={gunler:{},emz:{aktif:false},uyku:{aktif:false},ayar:{aralik:ARV},dog:Object.assign({},DOG),fotolar:[],sec:gunKey(Date.now()),bip:0,hazir:false};
 let F=null; // firebase araçları
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.z);toast.z=setTimeout(()=>e.style.display='none',2600)}
 const hataT=e=>toast('Kaydedilemedi'+(e&&e.code?' ('+e.code+')':''));
@@ -243,25 +249,27 @@ function emzSure(p,son){let sol=0,sag=0;for(const x of p||[]){const d=(x.e||son)
 const dk=sn=>Math.round((sn||0)/60);
 function detay(e){
   if(e.tur==='emz'){const p=[];if(e.solSn)p.push('Sol '+sure(dk(e.solSn)));if(e.sagSn)p.push('Sağ '+sure(dk(e.sagSn)));return (p.join(' + ')||'Süre yok')+(e.sut?' · '+SUT[e.sut]:'')}
-  if(e.tur==='mama')return (e.cc||0)+' cc';
+  if(e.tur==='mama')return (e.cc||0)+' cc'+(e.anneSutu?' · anne sütü katıldı'+(e.asCc?' ('+e.asCc+' cc)':''):'');
+  if(e.tur==='asut')return (e.cc||0)+' cc · biberonla';
   if(e.tur==='pompa')return (e.cc||0)+' cc'+(e.taraf?' · '+TARAF[e.taraf]:'');
   if(e.tur==='bez')return BEZ[e.bez]||'';
   if(e.tur==='uyku')return e.bit?saat(e.bas)+'–'+saat(e.bit)+' · '+sure((e.bit-e.bas)/60000):'';
   return'';
 }
 function gunOzet(ol,gun){
-  const o={emz:0,emzDk:0,mama:0,cc:0,pompa:0,islak:0,kirli:0,uyku:0};
+  const o={emz:0,emzDk:0,mama:0,cc:0,asut:0,asCc:0,pompa:0,islak:0,kirli:0,uyku:0};
   for(const e of ol){if(gunKey(e.bas)!==gun)continue;
     if(e.tur==='emz'){o.emz++;o.emzDk+=dk((e.solSn||0)+(e.sagSn||0))}
-    else if(e.tur==='mama'){o.mama++;o.cc+=+e.cc||0}
+    else if(e.tur==='mama'){o.mama++;o.cc+=+e.cc||0;if(e.anneSutu)o.asCc+=+e.asCc||0}
+    else if(e.tur==='asut'){o.asut++;o.asCc+=+e.cc||0}
     else if(e.tur==='pompa')o.pompa+=+e.cc||0;
     else if(e.tur==='bez'){if(e.bez!=='kirli')o.islak++;if(e.bez!=='islak')o.kirli++}
     else if(e.tur==='uyku'&&e.bit)o.uyku+=(e.bit-e.bas)/60000;}
   return o;
 }
 function sonBesleme(ol){
-  let ref=null,tip='';const b=ol.find(e=>e.tur==='emz'||e.tur==='mama');if(b){ref=b.bas;tip=b.tur}
-  if(S.emz.aktif&&S.emz.parcalar&&S.emz.parcalar[0]){const t=S.emz.parcalar[0].b;if(!ref||t>ref){ref=t;tip='aktif'}}
+  let ref=null,tip='';for(const e of ol){if(!BESL(e.tur))continue;const t=e.bit||e.bas;if(!ref||t>ref){ref=t;tip=e.tur}}
+  if(S.emz.aktif&&S.emz.parcalar&&S.emz.parcalar[0])tip='aktif';
   return{ref,tip};
 }
 function siradakiTaraf(ol){const e=ol.find(x=>x.tur==='emz'&&x.son);return e?(e.son==='sol'?'sag':'sol'):null}
@@ -273,13 +281,15 @@ function ciz(){
   const sE=ol.find(e=>e.tur==='emz'),sM=ol.find(e=>e.tur==='mama'),sir=siradakiTaraf(ol);
   let h='';
   if(sE)h+='<div><b>Son emzirme '+saat(sE.bas)+'</b> · '+esc(detay(sE))+'</div>';
-  if(sM)h+='<div><b>Son mama '+saat(sM.bas)+'</b> · '+esc(sM.cc||0)+' cc</div>';
+  if(sM)h+='<div><b>Son mama '+saat(sM.bas)+'</b> · '+esc(detay(sM))+'</div>';
+  const sA=ol.find(e=>e.tur==='asut');if(sA)h+='<div><b>Son anne sütü '+saat(sA.bas)+'</b> · '+esc(sA.cc||0)+' cc</div>';
   if(sir)h+='<div>Sıradaki taraf: <b>'+TARAF[sir]+'</b></div>';
   $('#hson').innerHTML=h;
   let a='';
-  if(S.emz.aktif&&S.emz.parcalar&&S.emz.parcalar.length){const cur=S.emz.parcalar[S.emz.parcalar.length-1].t;
-    a+='<div class="akt"><h3>Emziriliyor · '+TARAF[cur]+'</h3><div class="t" data-t="emz">00:00</div><div class="mut" data-t="emzTaraf"></div>'+
-    '<div class="row"><button type="button" class="taraf'+(cur==='sol'?' on':'')+'" data-a="taraf" data-v="sol">Sol</button><button type="button" class="taraf'+(cur==='sag'?' on':'')+'" data-a="taraf" data-v="sag">Sağ</button><button type="button" class="bit" data-a="emzBit">Bitir</button></div>'+
+  if(S.emz.aktif&&S.emz.parcalar&&S.emz.parcalar.length){const cur=S.emz.parcalar[S.emz.parcalar.length-1].t,du=!!S.emz.durak;
+    a+='<div class="akt'+(du?' dur':'')+'"><h3>'+(du?'Ara verildi · ':'Emziriliyor · ')+TARAF[cur]+'</h3><div class="t" data-t="emz">00:00</div><div class="mut" data-t="emzTaraf"></div>'+
+    '<div class="row"><button type="button" class="taraf'+(cur==='sol'?' on':'')+'" data-a="taraf" data-v="sol">Sol</button><button type="button" class="taraf'+(cur==='sag'?' on':'')+'" data-a="taraf" data-v="sag">Sağ</button></div>'+
+    '<div class="row"><button type="button" class="dur2'+(du?' on':'')+'" data-a="'+(du?'emzDevam':'emzDur')+'">'+(du?'Devam et':'Durdur')+'</button><button type="button" class="bit" data-a="emzBit">Bitir</button></div>'+
     '<button type="button" class="link" data-a="emzIptal">Kaydetmeden iptal et</button></div>'}
   if(S.uyku.aktif&&S.uyku.bas){a+='<div class="akt uy"><h3>Uyuyor · '+saat(S.uyku.bas)+'\'den beri</h3><div class="t" data-t="uyku">00:00</div><div class="row"><button type="button" class="bit" data-a="uykuBit">Uyandı</button></div><button type="button" class="link" data-a="uykuIptal">Kaydetmeden iptal et</button></div>'}
   $('#aktif').innerHTML=a;
@@ -288,38 +298,39 @@ function ciz(){
   if(!gl.includes(S.sec))S.sec=bugun;
   $('#gunsec').innerHTML=gl.map((g,i)=>{const d=new Date(g+'T12:00');return '<button type="button" data-g="'+g+'" class="'+(g===S.sec?'on':'')+'">'+(i===0?'Bugün':i===1?'Dün':GUN[d.getDay()]+' '+d.getDate())+'</button>'}).join('');
   const o=gunOzet(ol,S.sec);
-  const kart=(c,b,s)=>'<div style="--c:var('+c+')"><b>'+b+'</b><span>'+s+'</span></div>';
-  $('#ozet').innerHTML=kart('--emz',o.emz+' kez','Emzirme · '+sure(o.emzDk))+kart('--mama',o.cc+' cc','Mama · '+o.mama+' kez')+kart('--pompa',o.pompa+' cc','Sağılan süt')+kart('--bez',o.islak+' / '+o.kirli,'Bez · ıslak / kirli')+kart('--uyku',sure(o.uyku),'Uyku (biten)')+kart('--mut',(o.emz+o.mama)+' kez','Toplam besleme');
+  const kart=(c,b,s,g)=>'<div'+(g?' class="genis"':'')+' style="--c:var('+c+')"><b>'+b+'</b><span>'+s+'</span></div>';
+  $('#ozet').innerHTML=kart('--emz',o.emz+' kez','Emzirme · '+sure(o.emzDk))+kart('--mama',o.cc+' cc','Mama · '+o.mama+' kez')+kart('--asut',o.asCc+' cc','Anne sütü · biberon '+o.asut+' kez')+kart('--pompa',o.pompa+' cc','Sağılan süt')+kart('--bez',o.islak+' / '+o.kirli,'Bez · ıslak / kirli')+kart('--uyku',sure(o.uyku),'Uyku (biten)')+kart('--mut',(o.emz+o.mama+o.asut)+' kez','Toplam besleme',1);
   const gs=ol.filter(e=>gunKey(e.bas)===S.sec);
   $('#liste').innerHTML=gs.length?gs.map(e=>'<li style="--c:var('+RENK[e.tur]+')"><span class="sa">'+saat(e.bas)+'</span><div><div class="ad">'+AD[e.tur]+'</div><div class="dt">'+esc(detay(e))+'</div>'+(e.not?'<div class="nt">'+esc(e.not)+'</div>':'')+'</div><button type="button" class="sil" data-sil="'+esc(e.gun)+'|'+esc(e.id)+'">Sil</button></li>').join(''):'<li class="bos" style="display:block;border:0;background:none">Bu gün için kayıt yok.</li>';
-  const hs=gl.map(g=>({g,o:gunOzet(ol,g)}));const mb=Math.max(1,...hs.map(x=>x.o.emz+x.o.mama)),mc=Math.max(1,...hs.map(x=>x.o.cc));
-  $('#hafta').innerHTML=hs.map((x,i)=>{const d=new Date(x.g+'T12:00');const n=x.o.emz+x.o.mama;return '<div><b>'+(i===0?'Bugün':GUN[d.getDay()]+' '+d.getDate())+'</b><span><div class="bb" style="width:'+(n/mb*100)+'%"></div><div class="bm" style="width:'+(x.o.cc/mc*100)+'%"></div><p>'+n+' besleme · '+x.o.cc+' cc mama · '+(x.o.islak+x.o.kirli)+' bez · '+sure(x.o.uyku)+' uyku</p></span></div>'}).join('');
+  const hs=gl.map(g=>({g,o:gunOzet(ol,g)}));const mb=Math.max(1,...hs.map(x=>x.o.emz+x.o.mama+x.o.asut)),mc=Math.max(1,...hs.map(x=>x.o.cc));
+  $('#hafta').innerHTML=hs.map((x,i)=>{const d=new Date(x.g+'T12:00');const n=x.o.emz+x.o.mama+x.o.asut;return '<div><b>'+(i===0?'Bugün':GUN[d.getDay()]+' '+d.getDate())+'</b><span><div class="bb" style="width:'+(n/mb*100)+'%"></div><div class="bm" style="width:'+(x.o.cc/mc*100)+'%"></div><p>'+n+' besleme · '+x.o.cc+' cc mama · '+x.o.asCc+' cc anne sütü · '+(x.o.islak+x.o.kirli)+' bez · '+sure(x.o.uyku)+' uyku</p></span></div>'}).join('');
   tik();
 }
 function tik(){
-  const now=Date.now(),ol=olaylar(),{ref,tip}=sonBesleme(ol),ar=(+S.ayar.aralik||180)*60000;
+  const now=Date.now(),ol=olaylar(),{ref,tip}=sonBesleme(ol),ar=(+S.ayar.aralik||ARV)*60000;
   const hero=$('#hero');
-  if(!ref){$('#geri').textContent='—';$('#hsub').textContent=S.hazir?'Henüz besleme kaydı yok. İlk kaydı aşağıdan ekle.':'Kayıtlar yükleniyor';$('#hbar').style.width='0';hero.classList.remove('gec');$('#ics').hidden=true}
+  if(!ref&&tip!=='aktif'){$('#geri').textContent='—';$('#hsub').textContent=S.hazir?'Henüz besleme kaydı yok. İlk kaydı aşağıdan ekle.':'Kayıtlar yükleniyor';$('#hbar').style.width='0';hero.classList.remove('gec');$('#ics').hidden=true}
   else{
+    if(tip==='aktif'){hero.classList.remove('gec');$('#geri').textContent=S.emz.durak?'Ara verildi':'Emziriliyor';$('#hsub').textContent='Sayaç emzirme bitince başlar · aralık '+sure(ar/60000);$('#hbar').style.width='0';$('#ics').hidden=true}
+    else{
     const sonraki=ref+ar,kalan=sonraki-now,gec=kalan<0;
     hero.classList.toggle('gec',gec);
     $('#geri').textContent=gec?sure(-kalan/60000)+' gecikti':sure(Math.ceil(kalan/60000));
-    $('#hsub').textContent='Saat '+saat(sonraki)+' · son besleme '+saat(ref)+(tip==='aktif'?' (şu an emziriliyor)':'')+' · aralık '+sure(ar/60000);
+    $('#hsub').textContent='Saat '+saat(sonraki)+' · son besleme bitişi '+saat(ref)+' · aralık '+sure(ar/60000);
     $('#hbar').style.width=Math.min(100,(now-ref)/ar*100)+'%';
     $('#ics').hidden=gec;
-    if(gec&&S.bip!==sonraki&&tip!=='aktif'){S.bip=sonraki;bipCal()}
+    if(gec&&S.bip!==sonraki){S.bip=sonraki;titret()}
+    }
   }
   const te=document.querySelector('[data-t=emz]');
-  if(te&&S.emz.parcalar){const p=S.emz.parcalar;te.textContent=krono(now-p[0].b);const s=emzSure(p,now);document.querySelector('[data-t=emzTaraf]').textContent='Sol '+krono(s.sol*1000)+' · Sağ '+krono(s.sag*1000)}
+  if(te&&S.emz.parcalar){const p=S.emz.parcalar;const s=emzSure(p,now);te.textContent=krono((s.sol+s.sag)*1000);document.querySelector('[data-t=emzTaraf]').textContent='Sol '+krono(s.sol*1000)+' · Sağ '+krono(s.sag*1000)}
   yasYaz();
   const tu=document.querySelector('[data-t=uyku]');if(tu&&S.uyku.bas)tu.textContent=krono(now-S.uyku.bas);
 }
 setInterval(tik,1000);
 
-/* ---------- ses ---------- */
-let ac=null;
-document.addEventListener('pointerdown',()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}},{passive:true});
-function bipCal(){try{if(!ac||ac.state!=='running')return;[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.4,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}}
+/* ---------- titreşim (ses yok) ---------- */
+function titret(){try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
 
 /* ---------- alt sayfa ---------- */
 const sh=$('#sheet'),pn=$('#panel');
@@ -344,14 +355,23 @@ function emzSheet(){
     const bas=fromInput(val('fSaat'));olayEkle(temiz({tur:'emz',bas,bit:bas+(sol+sag)*60000,solSn:sol*60,sagSn:sag*60,son:sag&&!sol?'sag':(sol&&!sag?'sol':'sag'),sut:segV('sut'),not:notAl()}));kapat();toast('Emzirme kaydedildi')});
 }
 function emzBitir(){
-  const p=S.emz.parcalar||[];if(!p.length)return;const bit=Date.now(),s=emzSure(p,bit),son=p[p.length-1].t;
+  const p=S.emz.parcalar||[];if(!p.length)return;const L=p[p.length-1],bit=(S.emz.durak&&L.e)?L.e:Date.now(),s=emzSure(p,bit),son=L.t;
   ac2('<h3>Emzirme bitti</h3><p style="margin:0;font-size:17px"><b>'+sure(dk(s.sol+s.sag))+'</b> · Sol '+sure(dk(s.sol))+' · Sağ '+sure(dk(s.sag))+'</p>'+sutSeg+notAlan+altBtn);
   $('#fKay').addEventListener('click',()=>{const ev=temiz({tur:'emz',bas:p[0].b,bit,solSn:s.sol,sagSn:s.sag,son,sut:segV('sut'),not:notAl()});kapat();olayEkle(ev);durumYaz('emzirme',{aktif:false});toast('Emzirme kaydedildi')});
 }
 function mamaSheet(){
-  ac2('<h3>Mama</h3><label>Miktar (cc)</label><div class="cc">'+[30,60,90,120,150,180].map(v=>'<button type="button" data-cc="'+v+'">'+v+'</button>').join('')+'</div><input id="fCc" type="number" inputmode="numeric" min="1" max="500" placeholder="cc" style="margin-top:8px">'+saatAlan('Saat','fSaat')+notAlan+altBtn);
+  ac2('<h3>Mama</h3><label>Miktar (cc)</label><div class="cc">'+[30,60,90,120,150,180].map(v=>'<button type="button" data-cc="'+v+'">'+v+'</button>').join('')+'</div><input id="fCc" type="number" inputmode="numeric" min="1" max="500" placeholder="cc" style="margin-top:8px">'+
+  '<label>Mamaya anne sütü kondu mu?</label><div class="seg" data-n="as" data-zorunlu="1"><button type="button" data-v="h" class="on">Hayır</button><button type="button" data-v="e">Evet</button></div><div id="asK" hidden><label for="fAsCc">İçindeki anne sütü (cc)</label><input id="fAsCc" type="number" inputmode="numeric" min="1" max="500" placeholder="cc"></div>'+saatAlan('Saat','fSaat')+notAlan+altBtn);
   pn.querySelectorAll('[data-cc]').forEach(b=>b.addEventListener('click',()=>{$('#fCc').value=b.dataset.cc}));
-  $('#fKay').addEventListener('click',()=>{const cc=Math.round(+val('fCc')||0);if(cc<=0){toast('Kaç cc olduğunu gir');return}olayEkle(temiz({tur:'mama',bas:fromInput(val('fSaat')),cc,not:notAl()}));kapat();toast('Mama kaydedildi')});
+  pn.querySelector('.seg[data-n=as]').addEventListener('click',()=>setTimeout(()=>{$('#asK').hidden=segV('as')!=='e'}));
+  $('#fKay').addEventListener('click',()=>{const cc=Math.round(+val('fCc')||0);if(cc<=0){toast('Kaç cc olduğunu gir');return}
+    const as=segV('as')==='e',asCc=as?Math.round(+val('fAsCc')||0):0;if(as&&asCc<=0){toast('İçindeki anne sütü kaç cc?');return}
+    olayEkle(temiz({tur:'mama',bas:fromInput(val('fSaat')),cc,anneSutu:as||undefined,asCc:asCc||undefined,not:notAl()}));kapat();toast('Mama kaydedildi')});
+}
+function asutSheet(){
+  ac2('<h3>Anne sütü (biberon)</h3><p class="mut" style="margin:0 0 4px">Sağılmış sütü biberonla verdiğinde.</p><label>Miktar (cc)</label><div class="cc">'+[20,30,40,60,90,120].map(v=>'<button type="button" data-cc="'+v+'">'+v+'</button>').join('')+'</div><input id="fCc" type="number" inputmode="numeric" min="1" max="500" placeholder="cc" style="margin-top:8px">'+saatAlan('Saat','fSaat')+notAlan+altBtn);
+  pn.querySelectorAll('[data-cc]').forEach(b=>b.addEventListener('click',()=>{$('#fCc').value=b.dataset.cc}));
+  $('#fKay').addEventListener('click',()=>{const cc=Math.round(+val('fCc')||0);if(cc<=0){toast('Kaç cc olduğunu gir');return}olayEkle(temiz({tur:'asut',bas:fromInput(val('fSaat')),cc,not:notAl()}));kapat();toast('Anne sütü kaydedildi')});
 }
 function pompaSheet(){
   ac2('<h3>Sağılan süt</h3><label>Taraf</label><div class="seg" data-n="taraf"><button type="button" data-v="sol">Sol</button><button type="button" data-v="sag">Sağ</button><button type="button" data-v="ikisi" class="on">İkisi</button></div><label for="fCc">Miktar (cc)</label><input id="fCc" type="number" inputmode="numeric" min="1" max="500">'+saatAlan('Saat','fSaat')+notAlan+altBtn);
@@ -369,13 +389,13 @@ function uykuSheet(){
 }
 function uykuBitir(){const b=S.uyku.bas,e=Date.now();if(!b)return;olayEkle({tur:'uyku',bas:b,bit:e});durumYaz('uyku',{aktif:false});toast('Uyku kaydedildi · '+sure((e-b)/60000))}
 function ayarSheet(){
-  const ar=+S.ayar.aralik||180;
-  ac2('<h3>Ayarlar</h3><label for="fAr">Besleme aralığı: <span id="arT">'+sure(ar)+'</span></label><input id="fAr" type="range" min="60" max="300" step="15" value="'+ar+'" style="padding:0"><p class="mut" style="font-size:13px;margin:6px 0 0">Bir sonraki besleme, son beslemenin başlangıç saatinden sayılır.</p><label>Aile kodu</label><p class="mut" style="font-size:13px;margin:0;overflow-wrap:anywhere">'+esc(KOD||'')+'</p>'+altBtn);
+  const ar=+S.ayar.aralik||ARV;
+  ac2('<h3>Ayarlar</h3><label for="fAr">Besleme aralığı: <span id="arT">'+sure(ar)+'</span></label><input id="fAr" type="range" min="60" max="300" step="15" value="'+ar+'" style="padding:0"><p class="mut" style="font-size:13px;margin:6px 0 0">Sayaç, son beslemenin (emzirme, mama, anne sütü) bittiği andan sayılır; emzirirken saymaz.</p><label>Aile kodu</label><p class="mut" style="font-size:13px;margin:0;overflow-wrap:anywhere">'+esc(KOD||'')+'</p>'+altBtn);
   $('#fAr').addEventListener('input',e=>{$('#arT').textContent=sure(+e.target.value)});
-  $('#fKay').addEventListener('click',()=>{const a=+val('fAr')||180;kapat();durumYaz('ayar',{aralik:a});toast('Ayarlar kaydedildi')});
+  $('#fKay').addEventListener('click',()=>{const a=+val('fAr')||ARV;kapat();durumYaz('ayar',{aralik:a});toast('Ayarlar kaydedildi')});
 }
 function icsKur(){
-  const {ref}=sonBesleme(olaylar());if(!ref)return;const t=ref+(+S.ayar.aralik||180)*60000;
+  const {ref}=sonBesleme(olaylar());if(!ref)return;const t=ref+(+S.ayar.aralik||ARV)*60000;
   const z=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BK//Gunes//TR','BEGIN:VEVENT','UID:'+yeniId()+'@bk-gunes','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(t),'DTEND:'+z(t+15*60000),'SUMMARY:'+(S.dog.ad||'Bebek')+' besleme vakti','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Besleme vakti','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='besleme-'+saat(t).replace(':','-')+'.ics';document.body.appendChild(a);a.click();a.remove();
@@ -443,10 +463,13 @@ function arkaGoster(){const ls=document.querySelectorAll('#arka i');if(ls.length
 /* ---------- olaylar ---------- */
 $('#eylem').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const k=b.dataset.e;
   if(k==='emz'){if(S.emz.aktif){toast('Emzirme zaten sürüyor');return}emzSheet()}
-  else if(k==='mama')mamaSheet();else if(k==='pompa')pompaSheet();else if(k==='bez')bezSheet();else if(k==='uyku')uykuSheet();
+  else if(k==='mama')mamaSheet();else if(k==='asut')asutSheet();else if(k==='pompa')pompaSheet();else if(k==='bez')bezSheet();else if(k==='uyku')uykuSheet();
   else if(k==='ozet')$('#h7').scrollIntoView({behavior:'smooth'})});
 $('#aktif').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='taraf'){const p=(S.emz.parcalar||[]).map(x=>Object.assign({},x));const l=p[p.length-1];if(!l||l.t===b.dataset.v)return;const n=Date.now();l.e=n;p.push({t:b.dataset.v,b:n,e:null});durumYaz('emzirme',{aktif:true,parcalar:p})}
+  const P=()=>(S.emz.parcalar||[]).map(x=>Object.assign({},x));
+  if(a==='taraf'){const p=P(),l=p[p.length-1],du=!!S.emz.durak;if(!l||(l.t===b.dataset.v&&!du))return;const n=Date.now();if(!du)l.e=n;p.push({t:b.dataset.v,b:n,e:null});durumYaz('emzirme',{aktif:true,parcalar:p,durak:false})}
+  else if(a==='emzDur'){const p=P(),l=p[p.length-1];if(!l||S.emz.durak)return;l.e=Date.now();durumYaz('emzirme',{aktif:true,parcalar:p,durak:true})}
+  else if(a==='emzDevam'){const p=P(),l=p[p.length-1];if(!l||!S.emz.durak)return;p.push({t:l.t,b:Date.now(),e:null});durumYaz('emzirme',{aktif:true,parcalar:p,durak:false})}
   else if(a==='emzBit')emzBitir();
   else if(a==='uykuBit')uykuBitir();
   else if(a==='emzIptal'||a==='uykuIptal'){if(b.dataset.emin){durumYaz(a==='emzIptal'?'emzirme':'uyku',{aktif:false})}else{b.dataset.emin='1';b.textContent='Emin misin? Tekrar dokun';setTimeout(()=>{if(b.isConnected){delete b.dataset.emin;b.textContent='Kaydetmeden iptal et'}},4000)}}});
@@ -481,7 +504,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
       if(!q.metadata.fromCache){clearTimeout(z);bag('Ortak · tüm telefonlarda canlı')}ciz()},hata);
     fs.onSnapshot(fs.doc(db,b+'/durum/emzirme'),s=>{S.emz=s.exists()?s.data():{aktif:false};ciz()},hata);
     fs.onSnapshot(fs.doc(db,b+'/durum/uyku'),s=>{S.uyku=s.exists()?s.data():{aktif:false};ciz()},hata);
-    fs.onSnapshot(fs.doc(db,b+'/durum/ayar'),s=>{S.ayar=Object.assign({aralik:180},s.exists()?s.data():{});ciz()},hata);
+    fs.onSnapshot(fs.doc(db,b+'/durum/ayar'),s=>{S.ayar=Object.assign({aralik:ARV},s.exists()?s.data():{});ciz()},hata);
     fs.onSnapshot(fs.doc(db,b+'/durum/dogum'),{includeMetadataChanges:true},s=>{S.dog=Object.assign({},DOG,s.exists()?s.data():{});
       if(!s.exists()&&!s.metadata.fromCache&&H.d){const d=d64(H.d);if(d&&typeof d==='object'){const t={};for(const k of Object.keys(DOG))if(typeof d[k]==='string')t[k]=d[k].slice(0,40);durumYaz('dogum',Object.assign({},DOG,t))}}
       ciz();fotoCiz()},hata);

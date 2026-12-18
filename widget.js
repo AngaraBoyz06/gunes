@@ -1,4 +1,5 @@
-// GUNES_WIDGET v3 · Güneş widget + bildirimler + doktor kontrolü (Scriptable) · BK
+// GUNES_WIDGET v4 · Güneş widget + bildirimler + doktor kontrolü (Scriptable) · BK
+// Besleme sayacı son beslemenin BİTİŞİNDEN sayılır; emzirirken bildirim kurulmaz; besleme bildirimi titreşim (sessiz mod) için ayarlı
 const API = "AIzaSyCRyeThIj555vrNJu8yuC_BuKE69T1ztUQ";
 const PROJE = "gunes-bebek";
 const LINK = "https://angaraboyz06.github.io/gunes/#k=" + KOD;
@@ -54,13 +55,14 @@ try {
     for (const id in o) { const e = o[id]; if (e && !e.sil && e.bas && e.tur) ol.push(e); }
   }
   ol.sort((a, b) => b.bas - a.bas);
-  const aralik = (ayar.fields && cevir(ayar.fields.aralik)) || 180;
+  const aralik = (ayar.fields && cevir(ayar.fields.aralik)) || 120;
   const ea = emz.fields ? cevir({ mapValue: { fields: emz.fields } }) : {};
-  const besl = ol.find(e => e.tur === "emz" || e.tur === "mama");
-  let ref = besl ? besl.bas : null;
-  const aktif = ea.aktif && ea.parcalar && ea.parcalar[0];
-  if (aktif && (!ref || ea.parcalar[0].b > ref)) ref = ea.parcalar[0].b;
-  veri = { ol, aralik, ref, aktif, besl, mama: ol.find(e => e.tur === "mama"), emzSon: ol.find(e => e.tur === "emz") };
+  let ref = null, besl = null;
+  for (const e of ol) { if (e.tur !== "emz" && e.tur !== "mama" && e.tur !== "asut") continue; const t = e.bit || e.bas; if (!ref || t > ref) { ref = t; besl = e; } }
+  const aktif = ea.aktif && ea.parcalar && ea.parcalar[0] ? ea.parcalar[0] : null;
+  const durak = !!(aktif && ea.durak);
+  const sut = ol.find(e => e.tur === "mama" || e.tur === "asut");
+  veri = { ol, aralik, ref, aktif, durak, besl, mama: sut, emzSon: ol.find(e => e.tur === "emz") };
   // bildirimler
   try {
     const simdi = Date.now();
@@ -68,8 +70,8 @@ try {
       const t = ref + aralik * 60000;
       if (t > simdi + 30000) {
         const n = new Notification(); n.identifier = "gunes-besleme"; n.threadIdentifier = "gunes";
-        n.title = "Güneş · besleme vakti"; n.body = "Son besleme " + saat(new Date(ref)) + " · aralık " + Math.round(aralik / 60 * 10) / 10 + " saat";
-        n.sound = "alert"; n.openURL = LINK; n.setTriggerDate(new Date(t)); await n.schedule();
+        n.title = "Güneş · besleme vakti"; n.body = "Son besleme bitişi " + saat(new Date(ref)) + " · aralık " + Math.round(aralik / 60 * 10) / 10 + " saat";
+        n.sound = "default"; n.openURL = LINK; n.setTriggerDate(new Date(t)); await n.schedule();
       } else { Notification.removePending(["gunes-besleme"]); }
     } else { Notification.removePending(["gunes-besleme"]); }
     const [il, al] = await Promise.all([getir(tk, "/ilaclar?pageSize=50"), getir(tk, "/ilacAlim?pageSize=100&orderBy=ts%20desc")]);
@@ -126,25 +128,26 @@ const yaz = (t, boy, kalin) => { const x = w.addText(t); x.font = kalin ? Font.b
 
 if (hata || !veri) {
   yaz("Güneş", 14, true); yaz("Veri alınamadı", 12);
-} else if (!veri.ref) {
+} else if (!veri.ref && !veri.aktif) {
   yaz("Güneş", 14, true); yaz("Henüz besleme yok", 12);
 } else {
-  const sonraki = new Date(veri.ref + veri.aralik * 60000);
+  const sonraki = new Date((veri.ref || Date.now()) + veri.aralik * 60000);
+  const emzT = veri.durak ? "ara verildi" : "emziriliyor";
   const gec = sonraki < new Date();
   if (fam === "accessoryInline") {
-    yaz((veri.aktif ? "Emziriliyor" : "Besleme ") + (veri.aktif ? "" : saat(sonraki)), 12);
+    yaz(veri.aktif ? "Güneş " + emzT : "Besleme " + saat(sonraki), 12);
   } else if (fam === "accessoryCircular") {
     w.addAccessoryWidgetBackground = true;
     const a = yaz(veri.aktif ? "Emz." : (gec ? "Geçti" : "Sonra"), 10); a.centerAlignText();
     const b = yaz(saat(sonraki), 14, true); b.centerAlignText();
   } else {
-    yaz(veri.aktif ? "Güneş · emziriliyor" : (gec ? "Güneş · besleme geçti" : "Güneş · sonraki " + saat(sonraki)), kilit ? 13 : 15, true);
+    yaz(veri.aktif ? "Güneş · " + emzT : (gec ? "Güneş · besleme geçti" : "Güneş · sonraki " + saat(sonraki)), kilit ? 13 : 15, true);
     const st = w.addStack();
     const t = st.addDate(veri.aktif ? new Date(veri.aktif.b) : sonraki);
     t.applyTimerStyle(); t.font = Font.boldMonospacedDigitSystemFont(kilit ? 18 : 28); if (!kilit) t.textColor = Color.white();
     const s = [];
     if (veri.emzSon) s.push("Emz " + saat(new Date(veri.emzSon.bas)) + (veri.emzSon.son ? " · sıradaki " + (veri.emzSon.son === "sol" ? "Sağ" : "Sol") : ""));
-    if (veri.mama) s.push("Mama " + saat(new Date(veri.mama.bas)) + " · " + (veri.mama.cc || 0) + " cc");
+    if (veri.mama) s.push((veri.mama.tur === "asut" ? "Anne sütü " : "Mama ") + saat(new Date(veri.mama.bas)) + " · " + (veri.mama.cc || 0) + " cc" + (veri.mama.anneSutu ? " +AS" : ""));
     for (const x of s.slice(0, kilit ? 1 : 2)) yaz(x, kilit ? 11 : 13);
   }
 }

@@ -1,4 +1,4 @@
-const C='gunes-v3',KAB=['./','index.html','manifest.json','config.js','ek.js','asi.js','anne.js','doktor.js','ikon-180.png','ikon-192.png','ikon-512.png'];
+const C='gunes-v4',KAB=['./','index.html','manifest.json','config.js','ek.js','asi.js','anne.js','doktor.js','ikon-180.png','ikon-192.png','ikon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(KAB)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
